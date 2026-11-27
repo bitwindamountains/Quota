@@ -1,5 +1,7 @@
 # Quota
 
+[![CI](https://github.com/bitwindamountains/Quota/actions/workflows/ci.yml/badge.svg)](https://github.com/bitwindamountains/Quota/actions/workflows/ci.yml)
+
 A private dashboard for AI usage limits, reset windows and credit balances. Track Codex, Claude, ChatGPT, Cursor and other tools in one place, see the tightest limit and the next reset, and get an alarm when a window resets. It runs on your own computer only; nothing is hosted and there is no telemetry.
 
 ![Overview: the tightest limit, what needs attention, the next reset, and one card per tool](docs/images/overview.webp)
