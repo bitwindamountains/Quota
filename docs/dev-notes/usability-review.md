@@ -35,4 +35,4 @@ Functional checks use both real isolated local API sessions and mocked provider-
 - Windows DPAPI operations retain their existing ten-second deadline. Prior load-related timeout observations remain relevant; this UI release does not claim to eliminate them.
 - Public hosting still requires a separate authentication, storage and worker design. Charts, portable import/export and live provider/SMTP validation are outside this review.
 
-See [validation history](validation.md) for release results and [deployment readiness](deployment-readiness.md) for operating limits.
+See [validation history](../validation.md) for release results and [deployment readiness](deployment-readiness.md) for operating limits.

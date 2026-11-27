@@ -39,7 +39,7 @@ Browser tests use a fresh isolated database; screenshots contain synthetic value
 - Schema v1 upgrade preserves sources and creates a backup; credential updates preserve provider cooldowns.
 - Live Codex still returned two valid windows after subprocess environment filtering.
 - Full dependency audit reported zero known vulnerabilities. The updated loopback server reports v1.1.0 and a post-upgrade online backup succeeded.
-- See the [deployment readiness review](deployment-readiness.md) for scope and remaining limits, and [credential settings](screenshots/credential-settings.png) for the reviewed UI.
+- See the [deployment readiness review](dev-notes/deployment-readiness.md) for scope and remaining limits, and [credential settings](screenshots/credential-settings.png) for the reviewed UI.
 
 
 ## v1.2 reset reminder update
@@ -63,7 +63,7 @@ Browser tests use a fresh isolated database; screenshots contain synthetic value
 
 ## Deployment recheck: 2026-09-19
 
-Build/typecheck, lint and full dependency audit passed (zero known vulnerabilities). Initial unit run: 67/68 passed, with a real DPAPI helper timeout while other checks ran concurrently. Complete standalone rerun: 68/68 passed. Full Chromium run: 6/7 passed; the protected credential success assertion exceeded five seconds. Its isolated rerun passed. Timing stability remains an open caveat; tests were not altered to hide these failures. No live provider or SMTP test, fresh dependency installation, or public deployment was performed. See [current deployment decision](deployment-readiness.md#current-deployment-decision) for public-hosting blockers.
+Build/typecheck, lint and full dependency audit passed (zero known vulnerabilities). Initial unit run: 67/68 passed, with a real DPAPI helper timeout while other checks ran concurrently. Complete standalone rerun: 68/68 passed. Full Chromium run: 6/7 passed; the protected credential success assertion exceeded five seconds. Its isolated rerun passed. Timing stability remains an open caveat; tests were not altered to hide these failures. No live provider or SMTP test, fresh dependency installation, or public deployment was performed. See [current deployment decision](dev-notes/deployment-readiness.md#current-deployment-decision) for public-hosting blockers.
 
 
 ## v1.4 local PWA and discovery

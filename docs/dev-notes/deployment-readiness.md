@@ -45,7 +45,7 @@ The full Chromium run passed 6/7 tests. The protected-key test exceeded its five
 | Dependency audit | `npm audit --json`: zero known vulnerabilities across production and development dependencies at review time |
 | Production smoke | v1.3.0 homepage/health returned 200; listener restricted to `127.0.0.1:4317`; post-upgrade online backup succeeded |
 
-A clean dependency install passed during the preceding local release; v1.2 adds exact-pinned Nodemailer 10.0.10 for SMTP. Windows Node 24.16.0/npm 11.13.0 were used. Browser tests use an isolated temporary data directory, synthetic keys and manual sources for protected-key testing; no real OpenRouter request is made by those tests. See [validation history](validation.md) and [credential settings screenshot](screenshots/credential-settings.png).
+A clean dependency install passed during the preceding local release; v1.2 adds exact-pinned Nodemailer 10.0.10 for SMTP. Windows Node 24.16.0/npm 11.13.0 were used. Browser tests use an isolated temporary data directory, synthetic keys and manual sources for protected-key testing; no real OpenRouter request is made by those tests. See [validation history](../validation.md) and [credential settings screenshot](../screenshots/credential-settings.png).
 
 ## Operator setup checks
 
@@ -60,18 +60,18 @@ A clean dependency install passed during the preceding local release; v1.2 adds 
 
 - None of the seven key-based integrations was verified with real user credentials. Synthetic parsing, transport boundaries, failure behavior and key storage were verified. Admin/team eligibility and beta reporting schemas require a live setup check.
 - Codex's experimental interface is version-sensitive. Its email fingerprint cannot distinguish workspaces under one email; use a new source after changing workspace.
-- Codex and seven key-based providers have automatic adapters. Each reports only its documented scope; see the [integration matrix](integrations/key-providers.md). Other templates remain manual.
+- Codex and seven key-based providers have automatic adapters. Each reports only its documented scope; see the [integration matrix](../integrations/key-providers.md). Other templates remain manual.
 - DPAPI protects at rest for the Windows profile; it does not defend against same-user malware, malicious browser extensions, administrators or process-memory access. Windows ACLs are inherited from the selected data directory, not specially provisioned by this app. `.env` and usage data are plaintext.
 - A crash during protected-file replacement may leave an unreferenced encrypted blob. Backups and disk recovery can retain deleted ciphertext; deletion is not secure erasure. Restoring old database references may require entering credentials again.
 - There is no internet-facing authentication/tenant model, hosted secrets service, HTTPS termination, service installer, automatic patcher or code-signed desktop package. Version 1.4 provides optional per-user Windows start-at-login and a local PWA. Those need a separate deployment design.
 - macOS/Linux deployment and an independent penetration test were not performed. The checks establish the documented local release behavior, not a universal security guarantee.
 
-For the data flow, all tool-specific behavior and security rationale, read [how it works and security](how-it-works-and-security.md).
+For the data flow, all tool-specific behavior and security rationale, read [how it works and security](../how-it-works-and-security.md).
 
 
 ## Reset reminder review (v1.2)
 
-Per-window alarms and their occurrences are persisted in schema v3. Source/metric removal and pause cancel unsent work; observed future timestamps control recurrence. SMTP is optional, server-configured, TLS-required and certificate-verified. Email settings are not configured on the running workspace yet; setup is documented in [reset reminders](reset-reminders.md).
+Per-window alarms and their occurrences are persisted in schema v3. Source/metric removal and pause cancel unsent work; observed future timestamps control recurrence. SMTP is optional, server-configured, TLS-required and certificate-verified. Email settings are not configured on the running workspace yet; setup is documented in [reset reminders](../reset-reminders.md).
 
 Tests cover separate windows, reload persistence, alarm firing/dismissal/disable, corrected timestamps, restart deduplication, expired catch-up, safe retry limits, interrupted/ambiguous delivery, stale edits, invalid recipients, CSRF, and SMTP security options. Mail transport tests are mocked; no real SMTP account was used or email sent. SMTP acceptance is not guaranteed inbox delivery. The database was backed up before and after upgrading the local running server to v1.2.0.
 
@@ -82,12 +82,12 @@ The server must remain running for email. Browser sound/desktop alerts need an o
 
 OpenAI, Anthropic, Cursor, GitHub Copilot, Mistral and DeepSeek join OpenRouter in the shared credential UI. The setup stays open after source creation. Provider-specific variable allowlists are enforced both when saving and resolving credentials. New providers default to disconnected; legacy OpenRouter behavior is retained. No schema migration or dependency change is required (schema remains v3).
 
-Fixtures verify cost units, time bounds, pagination, response limits, permissions failures, retry delays, fixed hosts and login path validation. Real DPAPI synthetic round-trips cover each new provider. UI tests exercise immediate credential setup and environment configuration for every new provider. Official references and report limitations are recorded in [key integration notes](integrations/key-providers.md). No credentials were sent to live providers during this release review.
+Fixtures verify cost units, time bounds, pagination, response limits, permissions failures, retry delays, fixed hosts and login path validation. Real DPAPI synthetic round-trips cover each new provider. UI tests exercise immediate credential setup and environment configuration for every new provider. Official references and report limitations are recorded in [key integration notes](../integrations/key-providers.md). No credentials were sent to live providers during this release review.
 
 
 ## Local PWA release (v1.4)
 
-The app is installable as a local PWA in supporting browsers. Public-hosting blockers above remain. Build/typecheck, lint, 71 unit tests and nine Chromium browser tests passed. The browser reports no installability errors; tests verify offline recovery and that caches contain only the five allowed public help/icon files. Windows hidden launcher start/reuse/stop and real native Codex discovery were checked using isolated data. See [PWA operations](local-pwa.md) for lifecycle and manual installation checks.
+The app is installable as a local PWA in supporting browsers. Public-hosting blockers above remain. Build/typecheck, lint, 71 unit tests and nine Chromium browser tests passed. The browser reports no installability errors; tests verify offline recovery and that caches contain only the five allowed public help/icon files. Windows hidden launcher start/reuse/stop and real native Codex discovery were checked using isolated data. See [PWA operations](../local-pwa.md) for lifecycle and manual installation checks.
 
 The earlier credential timeout observations are preserved above. The backend DPAPI deadline remains ten seconds; browser assertions now allow 15 seconds for credential save completion. No runtime timeout was relaxed. Native browser installation, actual Windows sign-in startup, provider-account reads and SMTP delivery still require operator validation. Start-at-login has not been enabled automatically.
 
@@ -100,4 +100,4 @@ The browser retries only one HTTP 401 after renewing the local session, because 
 
 ## v1.6 dynamic collection
 
-Build, lint, 80 unit tests and 18 browser tests passed. See [validation](validation.md) for evidence and [dynamic collection](dynamic-collection.md) for the new setup flow. Claude Code is a local, single-account status-line integration with one-time opt-in setup; live account validation remains outstanding. Existing local deployment boundaries and credential protections continue to apply. Browser density/sort preferences contain no readings or credentials.
+Build, lint, 80 unit tests and 18 browser tests passed. See [validation](../validation.md) for evidence and [dynamic collection](../dynamic-collection.md) for the new setup flow. Claude Code is a local, single-account status-line integration with one-time opt-in setup; live account validation remains outstanding. Existing local deployment boundaries and credential protections continue to apply. Browser density/sort preferences contain no readings or credentials.

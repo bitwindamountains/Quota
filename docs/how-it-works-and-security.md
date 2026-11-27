@@ -111,7 +111,7 @@ Default Windows data: `%LOCALAPPDATA%/AIUsageTracker`. Override using `AI_TRACKE
 
 Stop the server before restoring a database; preserve the original database and its WAL/SHM files together. Follow the [README recovery procedure](../README.md#backup-restore-and-recovery). Current readings are retained; ordinary history ages out after 30 days and diagnostics after seven days. Deleting a source removes its local history and referenced protected file, not the provider account. Protect backups because names, scopes, usage and timestamps can be private.
 
-See [deployment readiness](deployment-readiness.md) for verified checks and remaining limits.
+See [deployment readiness](dev-notes/deployment-readiness.md) for verified checks and remaining limits.
 
 ## Reset reminder extension (schema v3)
 
